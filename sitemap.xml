@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- PLACEHOLDER: Replace YOUR-USERNAME with your actual GitHub username after deploying to GitHub Pages. -->
+  <!-- PLACEHOLDER: Replace YOUR-USERNAME once deployed to GitHub Pages. -->
   <url>
-    <loc>https://YOUR-USERNAME.github.io/TECHLURA_PersonalPortfolio/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <loc>https://YOUR-USERNAME.github.io/TECHLURA_BookVerse/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

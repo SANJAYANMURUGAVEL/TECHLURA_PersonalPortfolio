@@ -1,101 +1,111 @@
-# Sanjayan K M – Personal Portfolio Website
+# BOOKVERSE – Interactive Book Discovery & Personal Library
 
-Official submission for the **TECHLURA Web Development Internship Programme 2026 – Task 01: Responsive Personal Portfolio Website**.
+Official submission for the **TECHLURA Web Development Internship Programme 2026 – Task 02: Interactive Web App with API Integration**.
 
-A modern, minimal, accessible, dark-themed personal portfolio built strictly with **HTML5, CSS3, and modular vanilla JavaScript (ES6+)** — no frontend frameworks, zero unnecessary dependencies, and ready for GitHub Pages deployment.
+**BOOKVERSE** is a modern, responsive, framework-free digital book discovery and personal library web application powered by the **Open Library REST API** and browser **LocalStorage**.
 
 ---
 
 ## 1. Project Overview
 
-This portfolio establishes a clean, professional digital presence for **Sanjayan K M**, an aspiring software developer and B.Tech Information Technology student (2025–2029) at **Panimalar Engineering College**. All personal content, links, projects, experience entries, certifications, and editable placeholders are centralized inside a single configuration file (`data/portfolio-data.js`) for effortless long-term maintenance.
+BookVerse lets readers search millions of real books, authors, and subjects in real time, explore extended book details from the Open Library Works API, save favourites, track reading progress across statuses, and persist their personal reading collection directly inside the browser.
 
 ---
 
 ## 2. Problem Statement
 
-Many entry-level portfolios rely on generic templates, bloated frontend frameworks, fabricated statistics, non-functional contact forms, or hardcoded personal details that are difficult to update. This project solves those issues with a fast, honest, framework-free, accessible, and centrally configurable portfolio architecture.
+Many beginner API projects hardcode mock JSON, ignore race conditions on rapid typing, break when cover images or metadata are missing, or lose saved data on page refresh. BookVerse solves these problems with live Open Library API integration, `AbortController` request cancellation, debounced search, graceful empty/loading/error/offline states, bespoke SVG cover fallbacks, and safe LocalStorage persistence.
 
 ---
 
-## 3. Objectives
+## 3. Project Objectives
 
-1. Establish a refined personal brand for Sanjayan K M.
-2. Present verified education, technical skills, projects, internship exposure, volunteering, certifications, and achievements honestly.
-3. Provide interactive project and skill filtering, an accessible project detail modal, and real client-side contact form validation.
-4. Deliver a genuinely responsive mobile-first experience from `360px` phones to `1920px` desktops.
-5. Demonstrate clean, semantic HTML5, modern CSS (Variables, Flexbox, Grid), and modular ES6+ JavaScript.
-6. Ensure full compatibility with **GitHub Pages** using relative asset paths.
+1. Integrate real-time book search and extended metadata from the **Open Library REST API**.
+2. Provide search by general keyword, title, author, and subject with debouncing and request cancellation.
+3. Implement functional API-backed category filtering and client-side sorting.
+4. Build a persistent personal library supporting **Favourites**, **Want to Read**, **Currently Reading**, and **Completed** statuses.
+5. Handle loading, empty, error, offline, and missing-cover states cleanly.
+6. Deliver a responsive, accessible, dark/light-theme-capable application ready for **GitHub Pages**.
 
 ---
 
 ## 4. Technology Stack
 
-- **Markup:** HTML5 (semantic landmarks, accessible forms, SEO metadata, JSON-LD `Person` schema)
-- **Styling:** CSS3 (custom properties, Flexbox, CSS Grid, mobile-first media queries, reduced-motion rules)
-- **Interactivity:** Vanilla JavaScript ES6+ (modular `defer` scripts under clean namespaces, DOM manipulation, `IntersectionObserver`, Fetch API for Formspree)
-- **Typography:** Google Fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`) with system fallbacks and non-blocking preload
-- **Assets & Icons:** Bespoke local SVG graphics and inline Lucide-style stroke icons (no external icon CDN dependency)
-- **Hosting Target:** GitHub Pages
+- **Frontend:** HTML5 (semantic landmarks, accessible modals/forms), CSS3 (Variables, Flexbox, Grid, mobile-first), Vanilla JavaScript ES6+ (`<script type="module">`)
+- **API:** Open Library Search API & Open Library Works API (JSON)
+- **Persistence:** Browser `localStorage`
+- **Typography:** Google Fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`) with system fallbacks
+- **Icons & Visuals:** Local inline stroke SVGs and bespoke SVG editorial/fallback artwork
+- **Deployment Target:** GitHub Pages
 
-> **No frontend frameworks** (React, Angular, Vue, Next.js) are used in this project.
-
----
-
-## 5. Website Features
-
-1. **Sticky Responsive Navigation Bar** – Smooth scrolling, `IntersectionObserver` active-section indicator, animated slide-over mobile drawer, Escape key support, close-on-select, and skip-to-content link.
-2. **Hero Section** – Clear personal introduction, headline, availability badge, primary/secondary CTAs, replaceable profile portrait placeholder (`assets/images/profile-placeholder.svg`), and smart Resume download button (activates automatically once a PDF path is provided in `data/portfolio-data.js`).
-3. **About Me** – Bio, professional focus chips, secondary abstract architecture visual, and three structured highlight cards (`Education`, `Development`, `Innovation`).
-4. **Technical Skills** – Category filter bar (`All`, `Programming Languages`, `Frontend`, `Database`, `Tools & Concepts`), live count announcement, clean cards with honest descriptions (no arbitrary percentage bars).
-5. **Project Showcase** – Four verified projects (`BovID`, `SentinelExam`, `PRAMAN`, `Online Car Purchase Management System`) with category filtering (`All`, `AI/ML`, `Web Development`, `Software Applications`), bespoke abstract concept visuals, editable GitHub placeholders, and an accessible **Project Details Modal**.
-6. **Experience & Leadership Timeline** – Vertical timeline featuring InternPe (HR Internship), Youth United Council of India (Volunteer), Youth Red Cross (Volunteer), and Panimalar Engineering College technical activities & hackathons.
-7. **Achievements & Certifications** – Six learning certifications (with verification link placeholders) and four achievement cards covering short-film prizes, speech prizes, innovation/hackathons, and volunteering.
-8. **Beyond the Screen** – Concise cards for Leadership, Creative Editing, Cycling, Business Management, Exploring Technology, and Continuous Learning.
-9. **Validated Contact Section** – Accessible form (`Name`, `Email`, `Subject`, `Message`) with inline error handling and **honest submission modes**: Formspree endpoint (`fetch` POST), `mailto:` fallback when an email is configured, or a transparent warning with a working **Copy Formatted Message** button when neither is connected yet.
-10. **Footer & Utilities** – Dynamic copyright year, navigation shortcuts, social links (with placeholder notices until configured), floating and footer **Back to Top** buttons, and accessible toast feedback.
+> **No frontend frameworks** (React, Angular, Vue, Next.js) are used.
 
 ---
 
-## 6. Folder Structure
+## 5. API Information & Endpoints Used
+
+Base documentation: [https://openlibrary.org/developers/api](https://openlibrary.org/developers/api)
+
+| Purpose | Endpoint Pattern |
+| --- | --- |
+| General Keyword Search | `https://openlibrary.org/search.json?q={query}&limit=24&fields=...` |
+| Search by Title | `https://openlibrary.org/search.json?title={query}&limit=24&fields=...` |
+| Search by Author | `https://openlibrary.org/search.json?author={query}&limit=24&fields=...` |
+| Search by Subject | `https://openlibrary.org/search.json?subject={query}&limit=24&fields=...` |
+| Filtered Sort Parameter | `&sort=new` (`Recently Published`) / `&sort=old` (`Classic Books`) |
+| Extended Work Details | `https://openlibrary.org/works/{workId}.json` *(work ID extracted from live search results)* |
+| Cover Images | `https://covers.openlibrary.org/b/id/{cover_i}-M.jpg?default=false` *(upgrades to `-L.jpg` in modal)* |
+
+**Key Resilience Features:**
+- `400ms` debounced search input to avoid excessive API calls.
+- `AbortController` cancels outdated in-flight search & work requests so stale responses never overwrite current results.
+- Session-scoped `Map` cache prevents redundant calls when toggling back to recent queries.
+- Offline banner driven by `navigator.onLine`, plus retry button on API errors.
+- Missing covers automatically display `assets/images/cover-fallback.svg` (never broken image icons).
+
+---
+
+## 6. Features
+
+- **Sticky Responsive Navigation** with live library count badge, `/` search shortcut, dark/light theme switcher, active scroll spy, and slide-over mobile menu (`Escape` support).
+- **Hero Search System** supporting `All`, `Title`, `Author`, and `Subject` modes, Enter-key search, Clear button, and recent search history chips (persisted only for queries returning real matches).
+- **Explore Books Grid** with live API results, shimmer skeleton cards, empty/error states, retry control, and heart favourite toggles.
+- **Filtering & Sorting:** 9 real API-backed category pills (`All Books`, `Recently Published`, `Classic Books`, `Fiction`, `Science`, `Technology`, `History`, `Education`, `Biography`) and 4 sort options (`Relevance`, `Newest First`, `Oldest First`, `Title A–Z`).
+- **Accessible Book Details Modal:** Live Works API description fetching, metadata grid (year, edition count, publisher, ISBN, Open Library ID), subject tags, favourite toggle, reading status selector, safe external link (`rel="noopener noreferrer"`), and `Escape` close with focus restoration.
+- **My Personal Library:** 4 tabs (`Favourites`, `Want to Read`, `Currently Reading`, `Completed`) with live counts, in-library search, inline status updates, remove button, duplicate prevention, and **Clear Library** confirmation modal.
+- **About & Validated Feedback Form:** Honest frontend-demo validation (no fake backend transmission claims).
+
+---
+
+## 7. Folder Structure
 
 ```text
-TECHLURA_PersonalPortfolio/
+TECHLURA_BookVerse/
 ├── index.html
 ├── assets/
 │   ├── icons/
 │   │   └── favicon.svg
-│   ├── images/
-│   │   ├── about-visual.svg
-│   │   ├── og-cover.svg
-│   │   ├── profile-placeholder.svg
-│   │   ├── project-bovid.svg
-│   │   ├── project-car-system.svg
-│   │   ├── project-praman.svg
-│   │   └── project-sentinelexam.svg
-│   └── fonts/
+│   └── images/
+│       ├── cover-fallback.svg
+│       ├── hero-library.svg
+│       └── og-cover.svg
 ├── css/
-│   ├── style.css
+│   ├── animations.css
 │   ├── responsive.css
-│   └── animations.css
+│   └── style.css
 ├── js/
-│   ├── animations.js
-│   ├── contact.js
+│   ├── api.js
+│   ├── books.js
+│   ├── filters.js
+│   ├── library.js
 │   ├── main.js
-│   ├── navigation.js
-│   └── projects.js
-├── data/
-│   └── portfolio-data.js
+│   ├── search.js
+│   ├── storage.js
+│   └── ui.js
 ├── docs/
+│   ├── DEMO_VIDEO_SCRIPT.md
+│   ├── TESTING_AND_QUALITY.md
 │   └── screenshots/
-│       ├── desktop-contact.png
-│       ├── desktop-experience.png
-│       ├── desktop-home.png
-│       ├── desktop-projects.png
-│       ├── mobile-home.png
-│       ├── mobile-menu.png
-│       ├── project-modal.png
-│       └── tablet-view.png
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -105,154 +115,87 @@ TECHLURA_PersonalPortfolio/
 
 ---
 
-## 7. Installation & Running Locally
+## 8. Installation & Running Locally
 
-No build step or package installation is required.
+Because BookVerse uses native **ES6 Modules** (`<script type="module">`), serve it over HTTP rather than double-clicking `index.html` via `file://`:
 
-### Option A: Open directly
-Double-click `index.html` in Chrome or Edge. Scripts use deferred classic modules so local `file://` viewing works cleanly.
-
-### Option B: Serve via local HTTP server (recommended for testing)
 ```bash
-# Using Node.js (npx)
-npx serve TECHLURA_PersonalPortfolio
+# Option A: Using Node.js
+npx serve TECHLURA_BookVerse
 
-# OR using Python
-cd TECHLURA_PersonalPortfolio
+# Option B: Using Python
+cd TECHLURA_BookVerse
 py -m http.server 8000
 ```
-Then open `http://localhost:8000` in your browser.
+Open `http://localhost:8000` (or the URL printed by `npx serve`) in Chrome or Edge.
 
 ---
 
-## 8. Customization (Centralized Data File)
+## 9. LocalStorage Implementation
 
-Edit **`data/portfolio-data.js`** to update placeholders before publishing:
+Three namespaced keys are stored safely with `try/catch` and JSON validation:
 
-- `profile.resumeUrl` – Path to your PDF resume (e.g. `"assets/docs/Sanjayan_KM_Resume.pdf"`).
-- `profile.profileImage` – Replace `assets/images/profile-placeholder.svg` with your headshot.
-- `contact.email`, `contact.linkedinUrl`, `contact.githubUrl` – Add your verified contact details and profile links.
-- `contact.formspreeEndpoint` – Add your Formspree endpoint (`https://formspree.io/f/...`) to enable real email submissions.
-- `projects.items[].repoUrl` / `demoUrl` – Add verified GitHub repository and live preview links.
-- `experience[].duration` – Add exact internship/volunteering dates.
-- `certifications[].issuer` / `verificationUrl` – Add issuing organizations and verification links.
-- Also update `YOUR-USERNAME` in `robots.txt`, `sitemap.xml`, and the commented canonical link in `index.html`.
+| Key | Contents |
+| --- | --- |
+| `bookverse_library_v1` | Normalized compact book records (`id`, `workKey`, `title`, `author`, `cover`, `year`, `editionCount`, `publisher`, `isbn`, `subjects`, `status`, `isFavourite`, `savedAt`) |
+| `bookverse_recent_searches_v1` | Up to 6 unique recent queries that returned results |
+| `bookverse_theme_v1` | Selected theme (`"dark"` or `"light"`) |
+
+Duplicate records are prevented by normalizing and keying by Open Library work ID, and records with neither `isFavourite` nor an active reading status are automatically pruned.
 
 ---
 
-## 9. Screenshots
+## 10. Screenshots
 
-| Desktop Hero (`1440px`) | Desktop Projects (`1440px`) |
+| Desktop Hero (Dark) | Desktop Hero (Light Theme) |
 | --- | --- |
-| ![Desktop Hero](docs/screenshots/desktop-home.png) | ![Desktop Projects](docs/screenshots/desktop-projects.png) |
+| ![Desktop Hero](docs/screenshots/desktop-home.png) | ![Desktop Light](docs/screenshots/desktop-light.png) |
 
-| Desktop Experience Timeline | Desktop Contact Section |
+| Explore Books (Live Open Library API) | Book Details Modal (Live Works API) |
 | --- | --- |
-| ![Desktop Experience](docs/screenshots/desktop-experience.png) | ![Desktop Contact](docs/screenshots/desktop-contact.png) |
+| ![Explore Grid](docs/screenshots/desktop-explore.png) | ![Book Modal](docs/screenshots/desktop-modal.png) |
 
-| Tablet (`768px`) | Mobile (`390px`) | Mobile Menu Open | Project Modal |
+| My Personal Library | Tablet (`768px`) | Mobile (`390px`) | Mobile Menu |
 | --- | --- | --- | --- |
-| ![Tablet View](docs/screenshots/tablet-view.png) | ![Mobile Home](docs/screenshots/mobile-home.png) | ![Mobile Menu](docs/screenshots/mobile-menu.png) | ![Project Modal](docs/screenshots/project-modal.png) |
-
----
-
-## 10. Live Demo Link
-
-> **Pending Deployment:** Replace this line with your verified GitHub Pages URL after pushing the repository (e.g. `https://<YOUR-USERNAME>.github.io/TECHLURA_PersonalPortfolio/`).
+| ![Personal Library](docs/screenshots/desktop-library.png) | ![Tablet](docs/screenshots/tablet-view.png) | ![Mobile](docs/screenshots/mobile-home.png) | ![Mobile Menu](docs/screenshots/mobile-menu.png) |
 
 ---
 
 ## 11. Testing Details
 
-Automated headless browser testing was executed over a local HTTP server in **both Google Chrome and Microsoft Edge** using Chrome DevTools Protocol:
+Full live API, functional, cross-browser, and responsive report: **[`docs/TESTING_AND_QUALITY.md`](docs/TESTING_AND_QUALITY.md)**.
 
-- **Console & Network:** `0` JavaScript errors, `0` failed HTTP requests (`4xx`/`5xx`).
-- **Responsive Overflow Matrix:** Verified `scrollWidth <= innerWidth` across `360x740`, `375x812`, `390x844`, `768x1024`, `1024x768`, `1440x900`, and `1920x1080` in both browsers.
-- **Interactive Flows Verified:**
-  - Mobile drawer open, close, and `Escape` dismissal.
-  - Skill category filtering (`All`: 12, `Programming Languages`: 4).
-  - Project category filtering (`All`: 4, `AI/ML`: 3, `Software Applications`: 2).
-  - Project details modal open (`BovID`) and `Escape` dismissal.
-  - Resume download button honest placeholder notification.
-  - Contact form empty submission error, invalid email error, and valid submission honest unconfigured notice with `Copy Formatted Message` reveal.
-  - Footer dynamic year (`2026`).
-- **Asset & Markup Checks:** `1` `<h1>`, all semantic landmarks present (`header`, `nav`, `main`, `footer`), `0` broken images, `0` missing `alt` attributes, `0` unlabeled form inputs, `0` stuck hidden scroll-reveal elements.
+Tested live against Open Library in **both Google Chrome and Microsoft Edge** across `360px`–`1920px` viewports with `0` console errors, `0` local failed requests, verified reload persistence via `localStorage`, and verified keyboard navigation (`Escape` close, `/` search shortcut).
 
 ---
 
-## 12. Lighthouse Results
+## 12. Known Limitations
 
-Audited locally against `http://127.0.0.1` via Google Lighthouse (headless Chrome with `--disable-gpu`):
-
-| Preset | Performance | Accessibility | Best Practices | SEO |
-| --- | --- | --- | --- | --- |
-| Desktop (Run 2) | **100** | **100** | **100** | **100** |
-| Desktop (Run 3 – after minor CSS tweak) | **83** | **100** | **100** | **100** |
-| Mobile (Run 1 → Run 3) | **66 → 71** | **100** | **100** | **100** |
-
-**Key Mobile Core Web Vitals (measured):**
-- **First Contentful Paint (FCP):** `1.4 s`
-- **Largest Contentful Paint (LCP):** `1.4 s`
-- **Cumulative Layout Shift (CLS):** `0.022`
-- **Script Evaluation:** `~61 ms` | **HTML/CSS Parse:** `~37 ms`
-
-**Optimizations Applied After Initial Audit:**
-- Replaced `filter: blur(78px)` on hero background orbs with zero-cost pure CSS `radial-gradient()` layers (reduced mobile TBT from `5,290 ms` to `2,470 ms` and TTI from `7.2 s` to `4.0 s`).
-- Switched Google Fonts to non-blocking `rel="preload"` with `<noscript>` fallback.
-- Replaced continuous `box-shadow` animation with GPU-composited `opacity`/`transform` animation.
-- Removed mobile `backdrop-filter` overhead on the sticky header while keeping subtle blur on desktop.
-- Throttled scroll header state updates with `requestAnimationFrame`.
-- Fixed the `label-content-name-mismatch` warning on the header brand link (`aria-label` replaced with semantic `<span class="sr-only">`).
-
-*Note: Residual mobile TBT variance is dominated by headless Chrome software rasterization (`--disable-gpu`) and local dev server limitations (no gzip/Brotli compression or `Cache-Control` headers). Unminified source CSS/JS is kept readable for maintainability and internship evaluation; GitHub Pages automatically serves compressed static assets with caching headers. Re-run Lighthouse against the live GitHub Pages URL after deployment for final production scores.*
+- Open Library is a public API with variable response latency and occasional missing covers, descriptions, publishers, or ISBNs (handled gracefully with `"Information not available."` and `assets/images/cover-fallback.svg`).
+- Sorting operates over the currently fetched batch of up to 24 results returned by the API rather than the entire multi-million-book index.
+- The feedback form is a validated frontend demonstration with no backend service attached.
+- Because `git` CLI is not installed in the build environment, GitHub upload and live Pages verification must be completed manually.
 
 ---
 
-## 13. Accessibility Considerations
+## 13. Live Demo Link
 
-- Semantic HTML5 landmarks (`header`, `nav`, `main`, `section`, `article`, `footer`).
-- Skip-to-content link and clear `:focus-visible` outlines.
-- WCAG AA+ contrast pairs (e.g., `#080B12` ink on `#8B7CFF` primary buttons and `#A4ADBC` secondary text on dark surfaces).
-- Keyboard-accessible mobile drawer and project details modal (`Escape` close, focus restoration).
-- Associated `<label for="...">` elements, `aria-invalid`, and `role="alert"` / `aria-live="polite"` validation feedback.
-- Full `@media (prefers-reduced-motion: reduce)` support.
-- No arbitrary hover-only controls or mouse-dependent navigation.
+> **Pending Deployment:** Replace with your verified GitHub Pages URL after publishing (e.g. `https://<YOUR-USERNAME>.github.io/TECHLURA_BookVerse/`).
 
 ---
 
-## 14. Limitations
+## 14. Future Improvements
 
-- Personal contact email, LinkedIn/GitHub URLs, Formspree endpoint, resume PDF, internship/volunteering dates, project repository URLs, and certificate verification links are left as editable placeholders because verified values were not provided.
-- Real project screenshots are replaced by bespoke abstract SVG concept visuals until actual application screenshots are available.
-- `git` CLI is not installed in the build environment, so repository creation, push, and live GitHub Pages verification must be completed manually.
-
----
-
-## 15. Future Improvements
-
-- Attach verified GitHub repository links, live demos, and real screenshots for all four projects.
-- Upload resume PDF and enable instant resume download.
-- Connect Formspree or a custom contact backend endpoint.
-- Add optional light/dark theme toggle while preserving the signature dark palette.
-- Generate a raster PNG Open Graph preview image (`og-cover.png`) for broader social platform compatibility.
+- Pagination / "Load More" offset queries against Open Library.
+- Export / import personal library as a JSON backup file.
+- Reading notes and personal star ratings per saved book.
+- Service Worker offline caching of saved library views.
 
 ---
 
-## 16. GitHub Pages Deployment
-
-1. Create a public GitHub repository named **`TECHLURA_PersonalPortfolio`**.
-2. Push all files inside `TECHLURA_PersonalPortfolio/` to the `main` branch (or upload via GitHub web UI).
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**, branch **`main`**, folder **`/ (root)`**, and click **Save**.
-5. Wait 1–2 minutes for GitHub Pages to publish, then verify the live URL and update `sitemap.xml`, `robots.txt`, `index.html` canonical tag, and Section 10 of this README.
-
----
-
-## 17. Author Information
+## 15. Author Information
 
 - **Name:** Sanjayan K M
-- **Role:** Aspiring Software Developer
 - **Education:** B.Tech – Information Technology, Panimalar Engineering College (2025–2029)
-- **School:** Senthil Public School
-- **Programme:** TECHLURA Web Development Internship Programme 2026 – Task 01
+- **Programme:** TECHLURA Web Development Internship Programme 2026 – Task 02
 - **License:** MIT (see `LICENSE`)

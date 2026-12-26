@@ -1,45 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080B12" />
+  <meta name="theme-color" content="#0B1020" />
 
-  <title>Sanjayan K M | Aspiring Software Developer &amp; B.Tech IT Portfolio</title>
+  <title>BOOKVERSE | Interactive Book Discovery &amp; Personal Library</title>
   <meta
     name="description"
-    content="Official personal portfolio of Sanjayan K M, a B.Tech Information Technology student at Panimalar Engineering College (2025–2029), showcasing projects, technical skills, internship exposure, certifications, and achievements."
-  />
-  <meta
-    name="keywords"
-    content="Sanjayan K M, personal portfolio, aspiring software developer, B.Tech Information Technology, Panimalar Engineering College, Python, MySQL, JavaScript, web development, BovID"
+    content="BOOKVERSE is an interactive book discovery and personal library web application powered by the Open Library API. Search books, authors, and subjects, save favourites, and organize reading lists locally."
   />
   <meta name="author" content="Sanjayan K M" />
   <meta name="robots" content="index, follow" />
 
-  <!-- PLACEHOLDER: Uncomment and replace YOUR-USERNAME once deployed to GitHub Pages -->
-  <!-- <link rel="canonical" href="https://YOUR-USERNAME.github.io/TECHLURA_PersonalPortfolio/" /> -->
-
-  <!-- Open Graph / Social Sharing Metadata -->
+  <!-- Open Graph Metadata -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sanjayan K M | Aspiring Software Developer Portfolio" />
+  <meta property="og:title" content="BOOKVERSE | Book Discovery &amp; Personal Library" />
   <meta
     property="og:description"
-    content="Explore projects, technical skills, certifications, and leadership activities by Sanjayan K M, B.Tech Information Technology student at Panimalar Engineering College."
+    content="Explore real-time book data from Open Library and manage your personal reading collection with favourites and reading status tracking."
   />
   <meta property="og:image" content="assets/images/og-cover.svg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sanjayan K M | Aspiring Software Developer Portfolio" />
+  <meta name="twitter:title" content="BOOKVERSE | Book Discovery &amp; Personal Library" />
   <meta
     name="twitter:description"
-    content="Building Ideas Into Digital Experiences — personal portfolio of Sanjayan K M."
+    content="Search, discover, and organize your personal reading list powered by the Open Library API."
   />
   <meta name="twitter:image" content="assets/images/og-cover.svg" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
 
-  <!-- Optimized Non-Blocking Google Fonts Loading -->
+  <!-- Apply saved theme before paint to prevent flash -->
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("bookverse_theme_v1");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch {}
+  </script>
+
+  <!-- Non-blocking Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -55,48 +58,18 @@
     />
   </noscript>
 
-  <!-- Enable JS-gated scroll reveals safely -->
-  <script>document.documentElement.classList.add("js");</script>
-
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
   <link rel="stylesheet" href="css/animations.css" />
-
-  <!-- Structured Data (Verified Facts Only) -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sanjayan K M",
-      "jobTitle": "Aspiring Software Developer",
-      "description": "B.Tech Information Technology student (2025–2029) passionate about software development, technology innovation, and solving real-world problems through digital solutions.",
-      "alumniOf": [
-        {
-          "@type": "EducationalOrganization",
-          "name": "Panimalar Engineering College"
-        },
-        {
-          "@type": "EducationalOrganization",
-          "name": "Senthil Public School"
-        }
-      ],
-      "knowsAbout": [
-        "C",
-        "C++",
-        "Python",
-        "Java",
-        "MySQL",
-        "HTML5",
-        "CSS3",
-        "JavaScript",
-        "Responsive Web Design"
-      ]
-    }
-  </script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Offline Network Alert -->
+  <div id="offline-banner" class="offline-banner" role="alert" hidden>
+    You appear to be offline. Live book search requires an internet connection, but your saved library remains available.
+  </div>
 
   <!-- ======================================================================
        SECTION 01: NAVIGATION BAR
@@ -104,438 +77,367 @@
   <header id="site-header" class="site-header">
     <div class="container nav">
       <a href="#home" class="nav__brand">
-        <span class="nav__logo-mark" aria-hidden="true">S</span>
-        <span>SANJAYAN<span class="nav__brand-dot">.</span></span>
-        <span class="sr-only"> — Sanjayan K M Home</span>
+        <span class="nav__logo" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18">
+            <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" />
+            <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </span>
+        <span>BOOKVERSE<span class="nav__brand-dot">.</span></span>
       </a>
 
       <nav class="nav__desktop" aria-label="Primary navigation">
-        <ul class="nav__list">
-          <li><a href="#home" class="nav__link is-active">Home</a></li>
-          <li><a href="#about" class="nav__link">About</a></li>
-          <li><a href="#skills" class="nav__link">Skills</a></li>
-          <li><a href="#projects" class="nav__link">Projects</a></li>
-          <li><a href="#experience" class="nav__link">Experience</a></li>
-          <li><a href="#achievements" class="nav__link">Achievements</a></li>
-          <li><a href="#contact" class="nav__link">Contact</a></li>
-        </ul>
-        <a href="#contact" class="nav__cta">Let's Connect</a>
+        <a href="#home" class="nav__link is-active">Home</a>
+        <a href="#explore" class="nav__link">Explore</a>
+        <a href="#library" class="nav__link">
+          <span>My Library</span>
+          <span id="nav-library-count" class="nav__badge" hidden>0</span>
+        </a>
+        <a href="#about" class="nav__link">About</a>
       </nav>
 
-      <button
-        id="nav-toggle"
-        class="nav__toggle"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="nav-drawer"
-      >
-        <span class="nav__toggle-bar" aria-hidden="true"></span>
-        <span class="nav__toggle-bar" aria-hidden="true"></span>
-        <span class="nav__toggle-bar" aria-hidden="true"></span>
-      </button>
+      <div class="nav__actions">
+        <button
+          id="nav-search-btn"
+          type="button"
+          class="icon-btn"
+          aria-label="Focus book search (shortcut /)"
+          title="Search books (/)"
+        >
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </button>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          class="icon-btn"
+          aria-label="Switch to light theme"
+          title="Toggle theme"
+        >
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button
+          id="nav-toggle"
+          type="button"
+          class="nav__toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+        >
+          <span class="nav__toggle-bar" aria-hidden="true"></span>
+          <span class="nav__toggle-bar" aria-hidden="true"></span>
+          <span class="nav__toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
   <div id="nav-drawer-backdrop" class="nav__drawer-backdrop" aria-hidden="true"></div>
-  <aside
-    id="nav-drawer"
-    class="nav__drawer"
-    aria-label="Mobile navigation"
-    aria-hidden="true"
-  >
-    <div class="nav__drawer-header">
-      <span class="nav__brand">
-        <span class="nav__logo-mark" aria-hidden="true">S</span>
-        <span>SANJAYAN<span class="nav__brand-dot">.</span></span>
-      </span>
-      <button
-        id="nav-drawer-close"
-        class="nav__drawer-close"
-        type="button"
-        aria-label="Close navigation menu"
-      >
-        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+  <aside id="nav-drawer" class="nav__drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="nav__drawer-head">
+      <span class="nav__brand"><span>BOOKVERSE<span class="nav__brand-dot">.</span></span></span>
+      <button id="nav-drawer-close" type="button" class="icon-btn" aria-label="Close navigation menu">
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M18 6 6 18" />
           <path d="m6 6 12 12" />
         </svg>
       </button>
     </div>
-
     <ul class="nav__drawer-list">
       <li><a href="#home" class="nav__drawer-link is-active">Home</a></li>
+      <li><a href="#explore" class="nav__drawer-link">Explore</a></li>
+      <li><a href="#library" class="nav__drawer-link">My Library</a></li>
       <li><a href="#about" class="nav__drawer-link">About</a></li>
-      <li><a href="#skills" class="nav__drawer-link">Skills</a></li>
-      <li><a href="#projects" class="nav__drawer-link">Projects</a></li>
-      <li><a href="#experience" class="nav__drawer-link">Experience</a></li>
-      <li><a href="#achievements" class="nav__drawer-link">Achievements</a></li>
-      <li><a href="#contact" class="nav__drawer-link">Contact</a></li>
+      <li><a href="#feedback" class="nav__drawer-link">Feedback</a></li>
     </ul>
-
-    <div class="nav__drawer-footer">
-      <a href="#contact" class="btn btn--primary nav__drawer-cta">Let's Connect</a>
-    </div>
   </aside>
 
   <main id="main-content">
     <!-- ====================================================================
-         SECTION 02: HERO
+         SECTION 02: HERO & SEARCH
          ==================================================================== -->
-    <section id="home" class="hero" aria-labelledby="hero-name">
+    <section id="home" class="hero" aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true">
-        <div class="hero__grid"></div>
         <div class="hero__orb hero__orb--primary"></div>
         <div class="hero__orb hero__orb--secondary"></div>
       </div>
 
       <div class="container hero__inner">
-        <div class="hero__content">
-          <div class="hero__status">
-            <span class="hero__status-dot" aria-hidden="true"></span>
-            <span>Open to Learning &amp; Internship Opportunities</span>
-          </div>
-
-          <p class="hero__eyebrow">HELLO, I'M</p>
-          <h1 id="hero-name" class="hero__name">SANJAYAN K M</h1>
-          <p class="hero__headline">
-            Building Ideas Into <span>Digital Experiences.</span>
-          </p>
+        <div>
+          <p class="hero__eyebrow">Powered by Open Library REST API</p>
+          <h1 id="hero-title" class="hero__title">
+            DISCOVER YOUR NEXT <span>GREAT READ.</span>
+          </h1>
           <p class="hero__desc">
-            I'm an Information Technology student passionate about software development, technology
-            innovation and solving real-world problems through digital solutions.
+            Explore thousands of books, discover new authors and build your personal reading
+            collection with BookVerse.
           </p>
 
-          <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">
-              <span>Explore My Work</span>
-              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn--secondary">Let's Connect</a>
-            <a id="resume-btn" href="#contact" class="btn btn--ghost" aria-disabled="true">
-              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" x2="12" y1="15" y2="3" />
-              </svg>
-              <span>Download Resume</span>
-            </a>
-          </div>
+          <form id="search-form" class="search-box" role="search" aria-label="Search Open Library books">
+            <div class="search-box__row">
+              <label for="search-mode" class="sr-only">Search by</label>
+              <select id="search-mode" class="search-box__mode" name="mode">
+                <option value="q">All</option>
+                <option value="title">Title</option>
+                <option value="author">Author</option>
+                <option value="subject">Subject</option>
+              </select>
 
-          <div class="hero__meta">
-            <span class="hero__meta-item">
-              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              <div class="search-box__input-wrap">
+                <label for="search-input" class="sr-only">Search books, authors or subjects</label>
+                <input
+                  id="search-input"
+                  class="search-box__input"
+                  type="search"
+                  placeholder="Search books, authors or subjects..."
+                  autocomplete="off"
+                />
+                <button
+                  id="search-clear"
+                  type="button"
+                  class="search-box__clear"
+                  aria-label="Clear search query"
+                  hidden
+                >
+                  <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary">EXPLORE BOOKS</button>
+          </form>
+
+          <div id="recent-searches" class="recent-searches" aria-label="Recent searches" hidden></div>
+
+          <div class="hero__highlights">
+            <div class="highlight-pill">
+              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
               </svg>
-              B.Tech Information Technology (2025–2029)
-            </span>
-            <span class="hero__meta-item">
-              <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
+              <span class="highlight-pill__title">Discover Books</span>
+            </div>
+            <div class="highlight-pill">
+              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
               </svg>
-              Panimalar Engineering College
-            </span>
+              <span class="highlight-pill__title">Explore Authors</span>
+            </div>
+            <div class="highlight-pill">
+              <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+              <span class="highlight-pill__title">Build Your Library</span>
+            </div>
           </div>
         </div>
 
         <div class="hero__visual">
-          <div class="hero__frame">
-            <img
-              src="assets/images/profile-placeholder.svg"
-              alt="Stylized geometric monogram placeholder for Sanjayan K M's profile portrait"
-              width="480"
-              height="560"
-              fetchpriority="high"
-            />
-          </div>
-          <div class="hero__chip hero__chip--top" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:#8b7cff">
-              <path d="m18 16 4-4-4-4" />
-              <path d="m6 8-4 4 4 4" />
-              <path d="m14.5 4-5 16" />
-            </svg>
-            <div>
-              <span class="hero__chip-label">Role</span>
-              Aspiring Developer
-            </div>
-          </div>
-          <div class="hero__chip hero__chip--bottom" aria-hidden="true">
-            <svg class="icon" viewBox="0 0 24 24" width="18" height="18" style="color:#42d6c5">
-              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
-            </svg>
-            <div>
-              <span class="hero__chip-label">Mindset</span>
-              Tech &amp; Innovation
-            </div>
-          </div>
+          <img
+            src="assets/images/hero-library.svg"
+            alt="Editorial abstract illustration representing a live digital library index"
+            width="540"
+            height="440"
+            fetchpriority="high"
+          />
         </div>
       </div>
-
-      <a href="#about" class="hero__scroll" aria-label="Scroll down to About section">
-        <span>Scroll</span>
-        <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M12 5v14" />
-          <path d="m19 12-7 7-7-7" />
-        </svg>
-      </a>
     </section>
 
     <!-- ====================================================================
-         SECTION 03: ABOUT ME
+         SECTION 03: EXPLORE BOOKS
+         ==================================================================== -->
+    <section id="explore" class="section section--alt" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">01 / Explore</span>
+          <h2 id="explore-title" class="section__title">Explore the World of Books.</h2>
+          <p class="section__lead">
+            Live results fetched directly from the Open Library Search API. Click any book for
+            extended work details, or save it to your personal library.
+          </p>
+        </div>
+
+        <div class="controls-panel">
+          <div id="filter-pills" class="filter-pills" role="group" aria-label="Filter books by category"></div>
+
+          <div class="results-toolbar">
+            <p id="results-count" class="results-count" aria-live="polite">
+              Discovering books for you...
+            </p>
+
+            <div class="results-toolbar__right">
+              <label for="sort-select" class="sr-only">Sort books</label>
+              <select id="sort-select" class="sort-select">
+                <option value="relevance">Sort: Relevance</option>
+                <option value="year-desc">Publication Year – Newest First</option>
+                <option value="year-asc">Publication Year – Oldest First</option>
+                <option value="title-asc">Title – A to Z</option>
+              </select>
+              <button id="clear-filters-btn" type="button" class="btn btn--ghost btn--sm">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="books-grid" class="books-grid" aria-live="polite"></div>
+        <div id="explore-state" class="state-panel" hidden></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 04: MY PERSONAL LIBRARY
+         ==================================================================== -->
+    <section id="library" class="section" aria-labelledby="library-title">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">02 / Personal Library</span>
+          <h2 id="library-title" class="section__title">My Personal Library.</h2>
+          <p class="section__lead">
+            Organize favourites and track your reading progress. Everything persists safely in your
+            browser's LocalStorage.
+          </p>
+        </div>
+
+        <div class="library-toolbar">
+          <div id="library-tabs" class="library-tabs" role="tablist" aria-label="Library categories"></div>
+
+          <div class="library-controls">
+            <label for="library-search" class="sr-only">Search inside your library</label>
+            <input
+              id="library-search"
+              type="search"
+              class="library-search"
+              placeholder="Search your saved books..."
+            />
+            <button id="library-clear-btn" type="button" class="btn btn--danger btn--sm" hidden>
+              Clear Library
+            </button>
+          </div>
+        </div>
+
+        <div id="library-grid" class="library-grid"></div>
+        <div id="library-empty" class="state-panel" hidden>
+          <span class="state-panel__icon">
+            <svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+          </span>
+          <h3 class="state-panel__title">Nothing Saved Here Yet</h3>
+          <p class="state-panel__text">Your reading journey starts here. Save books you love!</p>
+          <a href="#explore" class="btn btn--secondary btn--sm">Explore Books</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 05: ABOUT BOOKVERSE
          ==================================================================== -->
     <section id="about" class="section section--alt" aria-labelledby="about-title">
       <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">01 / About</span>
-          <h2 id="about-title" class="section__title">A Little About Me.</h2>
+        <div class="section__header">
+          <span class="section__eyebrow">03 / About</span>
+          <h2 id="about-title" class="section__title">About BookVerse.</h2>
         </div>
 
-        <div class="about__grid">
-          <div class="reveal">
-            <div id="about-copy" class="about__copy">
-              <p>
-                I'm currently pursuing my B.Tech in Information Technology at Panimalar Engineering
-                College. I enjoy exploring technology, building practical applications and
-                continuously improving my technical and problem-solving abilities.
-              </p>
-            </div>
-            <p class="about__interests-label">Professional Interests</p>
-            <ul id="about-focus-chips" class="chip-list" style="margin-top:0.6rem"></ul>
+        <div class="about__copy">
+          <p>
+            BookVerse is an interactive book discovery and personal library application designed to
+            make exploring books simple and enjoyable.
+          </p>
+          <p>
+            Powered by the Open Library API, it allows readers to discover books, explore authors
+            and organise their personal reading collections.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-card__num">01 — Discover</span>
+            <h3 class="feature-card__title">Real-Time Search</h3>
+            <p>Explore books using live Open Library Search and Works API data with smart debouncing.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__num">02 — Organize</span>
+            <h3 class="feature-card__title">Personal Library</h3>
+            <p>Save favourites and organize books inside a persistent browser-based collection.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-card__num">03 — Track</span>
+            <h3 class="feature-card__title">Reading Status</h3>
+            <p>Move titles smoothly between Want to Read, Currently Reading, and Completed lists.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 06: FEEDBACK
+         ==================================================================== -->
+    <section id="feedback" class="section" aria-labelledby="feedback-title">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">04 / Feedback</span>
+          <h2 id="feedback-title" class="section__title">Share Your Feedback.</h2>
+          <p class="section__lead">
+            Have a suggestion for improving BookVerse? Test the client-side validated feedback form below.
+          </p>
+        </div>
+
+        <div class="feedback__wrap">
+          <div class="feedback-note" role="note">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+            <p>
+              <strong>Frontend Demo Notice:</strong> This feedback form demonstrates real client-side
+              validation only. No backend email service is attached, so submitted entries are not
+              sent to a server.
+            </p>
           </div>
 
-          <div class="about__visual-wrap reveal" style="--reveal-delay:120ms">
-            <img
-              src="assets/images/about-visual.svg"
-              alt="Abstract diagram showing software, AI and data, web UI, and leadership focus areas"
-              width="560"
-              height="400"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <div id="about-cards" class="about__cards"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 04: TECHNICAL SKILLS
-         ==================================================================== -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">02 / Skills</span>
-          <h2 id="skills-title" class="section__title">Technologies I Work With.</h2>
-          <p class="section__lead">
-            Core programming languages, web technologies, database fundamentals, and concepts I am
-            actively building with.
-          </p>
-        </div>
-
-        <div class="filter-bar reveal">
-          <div id="skill-filters" class="filter-group" role="group" aria-label="Filter skills by category"></div>
-          <p id="skills-count" class="filter-count" aria-live="polite"></p>
-        </div>
-
-        <div id="skills-grid" class="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 05: PROJECT SHOWCASE
-         ==================================================================== -->
-    <section id="projects" class="section section--alt" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">03 / Projects</span>
-          <h2 id="projects-title" class="section__title">Things I've Built.</h2>
-          <p class="section__lead">
-            A curated mix of applied project builds and technology concepts. Abstract visuals are
-            used as placeholders until final screenshots and repository links are added.
-          </p>
-        </div>
-
-        <div class="filter-bar reveal">
-          <div id="project-filters" class="filter-group" role="group" aria-label="Filter projects by category"></div>
-          <p id="projects-count" class="filter-count" aria-live="polite"></p>
-        </div>
-
-        <div id="projects-grid" class="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 06: EXPERIENCE & LEADERSHIP
-         ==================================================================== -->
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">04 / Experience</span>
-          <h2 id="experience-title" class="section__title">Experience Beyond Code.</h2>
-          <p class="section__lead">
-            Internship exposure, volunteering, event coordination, and campus innovation activities
-            that shape how I collaborate and lead.
-          </p>
-        </div>
-
-        <div id="experience-timeline" class="timeline"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 07: ACHIEVEMENTS & CERTIFICATIONS
-         ==================================================================== -->
-    <section id="achievements" class="section section--alt" aria-labelledby="achievements-title">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">05 / Achievements</span>
-          <h2 id="achievements-title" class="section__title">Learning, Growing &amp; Achieving.</h2>
-          <p class="section__lead">
-            Verified learning milestones and recognitions across technology, communication,
-            creative competitions, and community service.
-          </p>
-        </div>
-
-        <div class="subsection">
-          <h3 class="subsection__title">
-            <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-            <span>Certifications &amp; Learning</span>
-          </h3>
-          <div id="certs-grid" class="certs-grid"></div>
-        </div>
-
-        <div class="subsection">
-          <h3 class="subsection__title">
-            <svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-              <path d="M4 22h16" />
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-            </svg>
-            <span>Achievements &amp; Recognition</span>
-          </h3>
-          <div id="achievements-grid" class="achievements-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 08: BEYOND TECHNOLOGY
-         ==================================================================== -->
-    <section id="interests" class="section" aria-labelledby="interests-title">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">06 / Interests</span>
-          <h2 id="interests-title" class="section__title">Beyond the Screen.</h2>
-          <p class="section__lead">
-            Personal strengths and interests outside coding that keep perspective broad and creative.
-          </p>
-        </div>
-
-        <div id="interests-grid" class="interests-grid"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 09: CONTACT
-         ==================================================================== -->
-    <section id="contact" class="section section--alt" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section__header reveal">
-          <span class="section__eyebrow">07 / Contact</span>
-          <h2 id="contact-title" class="section__title">Have an Idea? Let's Connect.</h2>
-          <p class="section__lead">
-            I'm always interested in connecting with people, exploring opportunities and discussing
-            ideas that create meaningful impact.
-          </p>
-        </div>
-
-        <div class="contact__grid">
-          <div id="contact-info-list" class="contact__info reveal"></div>
-
-          <form id="contact-form" class="contact-form reveal" style="--reveal-delay:100ms" novalidate>
+          <form id="feedback-form" class="feedback-form" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label for="contact-name" class="form-label">Name <span aria-hidden="true">*</span></label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  class="form-control"
-                  autocomplete="name"
-                  placeholder="Your full name"
-                  required
-                  aria-describedby="error-name"
-                />
-                <span id="error-name" class="form-error" role="alert"></span>
+                <label for="fb-name" class="form-label">Name</label>
+                <input id="fb-name" type="text" class="form-control" placeholder="Your name" required aria-describedby="fb-error-name" />
+                <span id="fb-error-name" class="form-error" role="alert"></span>
               </div>
-
               <div class="form-group">
-                <label for="contact-email" class="form-label">Email <span aria-hidden="true">*</span></label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  class="form-control"
-                  autocomplete="email"
-                  placeholder="you@example.com"
-                  required
-                  aria-describedby="error-email"
-                />
-                <span id="error-email" class="form-error" role="alert"></span>
+                <label for="fb-email" class="form-label">Email</label>
+                <input id="fb-email" type="email" class="form-control" placeholder="you@example.com" required aria-describedby="fb-error-email" />
+                <span id="fb-error-email" class="form-error" role="alert"></span>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="contact-subject" class="form-label">Subject <span aria-hidden="true">*</span></label>
-              <input
-                id="contact-subject"
-                name="subject"
-                type="text"
-                class="form-control"
-                placeholder="Opportunity, collaboration, or question"
-                required
-                aria-describedby="error-subject"
-              />
-              <span id="error-subject" class="form-error" role="alert"></span>
+              <label for="fb-message" class="form-label">Feedback Message</label>
+              <textarea id="fb-message" class="form-control" placeholder="Share your thoughts or feature ideas..." required aria-describedby="fb-error-message"></textarea>
+              <span id="fb-error-message" class="form-error" role="alert"></span>
             </div>
 
-            <div class="form-group">
-              <label for="contact-message" class="form-label">Message <span aria-hidden="true">*</span></label>
-              <textarea
-                id="contact-message"
-                name="message"
-                class="form-control"
-                placeholder="Tell me a little about your idea or inquiry..."
-                required
-                aria-describedby="error-message"
-              ></textarea>
-              <span id="error-message" class="form-error" role="alert"></span>
-            </div>
+            <div id="feedback-status" class="form-feedback" role="status" aria-live="polite" hidden></div>
 
-            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
-
-            <div class="form-actions">
-              <button id="contact-submit-btn" type="submit" class="btn btn--primary">
-                <span>Send Message</span>
-                <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
-              <button id="copy-message-btn" type="button" class="btn btn--secondary btn--sm" hidden>
-                Copy Formatted Message
-              </button>
+            <div>
+              <button type="submit" class="btn btn--primary">Validate &amp; Submit Feedback</button>
             </div>
           </form>
         </div>
@@ -543,91 +445,53 @@
     </section>
   </main>
 
-  <!-- ======================================================================
-       SECTION 10: FOOTER
-       ====================================================================== -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer__top">
-        <div>
-          <p class="footer__brand-name">SANJAYAN K M</p>
-          <p class="footer__tagline">Building. Learning. Innovating.</p>
-        </div>
-
-        <nav class="footer__nav" aria-label="Footer navigation">
-          <a href="#home" class="footer__link">Home</a>
-          <a href="#about" class="footer__link">About</a>
-          <a href="#skills" class="footer__link">Skills</a>
-          <a href="#projects" class="footer__link">Projects</a>
-          <a href="#experience" class="footer__link">Experience</a>
-          <a href="#achievements" class="footer__link">Achievements</a>
-          <a href="#contact" class="footer__link">Contact</a>
-        </nav>
-
-        <div id="footer-socials" class="footer__socials" aria-label="Social links"></div>
-      </div>
-
-      <div class="footer__bottom">
-        <p>&copy; <span id="current-year">2026</span> Sanjayan K M. All rights reserved.</p>
-        <button id="footer-back-to-top" type="button" class="btn btn--ghost btn--sm">
-          <span>Back to Top</span>
-          <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path d="m5 12 7-7 7 7" />
-            <path d="M12 19V5" />
-          </svg>
-        </button>
+    <div class="container footer__inner">
+      <p>
+        <strong>BOOKVERSE</strong> · &copy; <span id="current-year">2026</span> Sanjayan K M · Data from
+        <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer" style="color:var(--accent-secondary)">Open Library</a>
+      </p>
+      <div class="footer__links">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#library">My Library</a>
+        <a href="#about">About</a>
+        <a href="#feedback">Feedback</a>
       </div>
     </div>
   </footer>
 
-  <!-- Project Details Modal -->
-  <div
-    id="project-modal"
-    class="modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="project-modal-title"
-    aria-hidden="true"
-  >
-    <div id="project-modal-backdrop" class="modal__backdrop"></div>
+  <!-- Book Details Modal -->
+  <div id="book-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" aria-hidden="true">
+    <div id="book-modal-backdrop" class="modal__backdrop"></div>
     <div class="modal__dialog">
-      <button
-        id="project-modal-close"
-        class="modal__close"
-        type="button"
-        aria-label="Close project details"
-      >
-        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <button id="book-modal-close" type="button" class="modal__close" aria-label="Close book details">
+        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M18 6 6 18" />
           <path d="m6 6 12 12" />
         </svg>
       </button>
-      <div id="project-modal-content"></div>
+      <div id="book-modal-body"></div>
     </div>
   </div>
 
-  <!-- Floating Back to Top Button -->
-  <button
-    id="back-to-top-fab"
-    class="back-to-top-fab"
-    type="button"
-    aria-label="Back to top"
-  >
-    <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <path d="m5 12 7-7 7 7" />
-      <path d="M12 19V5" />
-    </svg>
-  </button>
+  <!-- Confirm Clear Library Modal -->
+  <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-hidden="true">
+    <div id="confirm-modal-backdrop" class="modal__backdrop"></div>
+    <div class="modal__dialog modal__dialog--sm">
+      <h2 id="confirm-modal-title" style="font-size:1.3rem;margin-bottom:0.65rem">Confirm Action</h2>
+      <p id="confirm-modal-message" style="font-size:0.94rem;margin-bottom:1.4rem"></p>
+      <div style="display:flex;justify-content:flex-end;gap:0.65rem">
+        <button id="confirm-modal-cancel" type="button" class="btn btn--secondary btn--sm">Cancel</button>
+        <button id="confirm-modal-ok" type="button" class="btn btn--danger btn--sm">Confirm</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- Live Toast Feedback -->
+  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (Deferred in dependency order; works on file://, HTTP, and GitHub Pages) -->
-  <script src="data/portfolio-data.js" defer></script>
-  <script src="js/animations.js" defer></script>
-  <script src="js/navigation.js" defer></script>
-  <script src="js/projects.js" defer></script>
-  <script src="js/contact.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <!-- ES6 Module Entry Point -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# PLACEHOLDER: Replace with your deployed GitHub Pages URL once live.
-# Sitemap: https://YOUR-USERNAME.github.io/TECHLURA_PersonalPortfolio/sitemap.xml
+# PLACEHOLDER: Replace YOUR-USERNAME once deployed to GitHub Pages.
+# Sitemap: https://YOUR-USERNAME.github.io/TECHLURA_BookVerse/sitemap.xml
